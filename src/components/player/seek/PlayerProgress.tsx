@@ -1,8 +1,8 @@
 import { audio } from "@/context/player/audio";
 import { useAudioTime } from "@/hooks/useAudioTime";
-import { Progress } from "@base-ui/react";
-import type { FC, MouseEvent } from "react";
+import type { FC } from "react";
 
+import { Slider } from "@/components/ui/slider";
 import { useHotkey } from "@tanstack/react-hotkeys";
 export const PlayerProgress: FC<PlayerProgressProps> = ({ duration }) => {
   const elapsed = useAudioTime();
@@ -25,29 +25,23 @@ export const PlayerProgress: FC<PlayerProgressProps> = ({ duration }) => {
   useHotkey("ArrowRight", handleSeekPlusFive);
   useHotkey("ArrowLeft", handleSeekMinusFive);
 
-  const handleSeek = (e: MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const fraction = (e.clientX - rect.left) / rect.width;
-    audio.currentTime = fraction * duration;
+  const handleProgressChange = (value: number | readonly number[]) => {
+    if (Array.isArray(value)) {
+      audio.currentTime = (value[0] / 100) * duration;
+      return;
+    }
+    if (typeof value === "number") {
+      audio.currentTime = (value / 100) * duration;
+    }
   };
 
   return (
-    <Progress.Root
-      value={progressValue}
-      data-slot="progress"
-      className="flex flex-wrap gap-3"
-      onClick={handleSeek}
-    >
-      <Progress.Track
-        className="relative flex h-4 w-full items-center overflow-x-hidden rounded-none bg-muted"
-        data-slot="progress-track"
-      >
-        <Progress.Indicator
-          data-slot="progress-indicator"
-          className="h-full bg-primary transition-all"
-        />
-      </Progress.Track>
-    </Progress.Root>
+    <Slider
+      aria-label="Progress"
+      className="**:data-[slot=slider-thumb]:size-5 **:data-[slot=slider-track]:h-4!"
+      value={[progressValue]}
+      onValueChange={handleProgressChange}
+    />
   );
 };
 
