@@ -41,6 +41,19 @@ export const albumLibraryColumns: ColumnDef<
   Album
 >[] = [
   {
+    id: "open",
+    enableResizing: false,
+    enableSorting: false,
+    meta: { align: "center" },
+    size: 80,
+
+    cell: (props) => {
+      const album = props.row.original;
+      return <AlbumLibraryPlayCell album={album} />;
+    },
+    header: () => <span className="sr-only">Play</span>,
+  },
+  {
     accessorKey: "cover_path",
     enableResizing: false,
     enableSorting: false,
@@ -172,18 +185,5 @@ export const albumLibraryColumns: ColumnDef<
       );
     },
     header: () => "Status",
-  },
-  {
-    id: "open",
-    enableResizing: false,
-    enableSorting: false,
-    meta: { align: "center" },
-    size: 80,
-
-    cell: (props) => {
-      const album = props.row.original;
-      return <AlbumLibraryPlayCell album={album} />;
-    },
-    header: () => <span className="block text-center">Play</span>,
   },
 ];

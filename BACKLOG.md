@@ -7,8 +7,6 @@
 
 - guard against interpolation sql
 
-- library: move play button somewhere more visible
-
 - player: wavebar instead of plain progress
 - player: sleep
 - put the list of hotkeys somewhere?
