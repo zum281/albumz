@@ -6,7 +6,9 @@ import ReactDOM from "react-dom/client";
 import { router } from "./router";
 import { loadTheme, setTheme, watchSystemTheme } from "./theme";
 
+import { Splash } from "./components/Splash";
 import "./css/main.css";
+import { initializeSettings } from "./lib/init";
 
 void setTheme(loadTheme());
 void watchSystemTheme();
@@ -18,7 +20,12 @@ const queryClient = new QueryClient({
 const rootElement = document.getElementById("root");
 if (!rootElement) throw new Error("Root element not found");
 
-ReactDOM.createRoot(rootElement).render(
+const root = ReactDOM.createRoot(rootElement);
+root.render(<Splash />);
+
+await initializeSettings();
+
+root.render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
       <RetryProvider>

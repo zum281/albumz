@@ -75,6 +75,38 @@
       transform: scaleY(0.6);
     }
   }
+
+  --animate-splash: splash-spin 2s ease-in-out infinite;
+  --animate-splash-fade: splash-fade 500ms ease-out 200ms backwards;
+  --animate-splash-message: splash-fade 400ms ease-out backwards;
+  --animate-splash-dot: splash-dot 1.2s ease-in-out infinite backwards;
+
+  @keyframes splash-dot {
+    0%,
+    20% {
+      opacity: 0.2;
+    }
+    40%,
+    80% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.2;
+    }
+  }
+
+  @keyframes splash-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes splash-spin {
+    70%,
+    100% {
+      transform: rotate(calc(var(--turns) * 360deg));
+    }
+  }
 }
 
 :root {

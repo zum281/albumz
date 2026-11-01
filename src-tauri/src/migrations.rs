@@ -39,5 +39,18 @@ pub fn get_migrations() -> Vec<Migration> {
                 ",
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 3,
+            description: "create_settings_tables",
+            sql: "CREATE TABLE settings (
+                  id INTEGER PRIMARY KEY AUTOINCREMENT,
+                  name TEXT NOT NULL,
+                  value TEXT NOT NULL,
+                  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                  UNIQUE(name)
+              ) STRICT;",
+            kind: MigrationKind::Up,
+        },
     ]
 }
