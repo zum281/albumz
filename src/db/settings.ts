@@ -1,6 +1,29 @@
+import type { Setting } from "@/types/settings";
+import { SETTINGS_SCHEMA } from "@/types/settings";
+import { queryOptions } from "@tanstack/react-query";
 import type { QueryResult } from "@tauri-apps/plugin-sql";
 import { getDb } from "./db";
 import { sql } from "./sql";
+
+export const getSettingByNameQueryOptions = (name: string) => {
+  return queryOptions({
+    queryKey: ["settings", name],
+    queryFn: () => getSettingByName(name),
+  });
+};
+
+export const getSettingByName = async (name: string): Promise<Setting> => {
+  const db = await getDb();
+  const query = sql`
+      SELECT *
+      FROM settings
+      WHERE name = $1
+      `;
+
+  const rows = await db.select(query, [name]);
+  return SETTINGS_SCHEMA.parse(rows)[0] ?? null;
+};
+
 export const initializeDBSettings = async (
   defaultMusicPath: string,
 ): Promise<QueryResult> => {
