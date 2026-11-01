@@ -8,6 +8,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { existingAlbumsIncludingIgnoredQueryOptions } from "@/db/albums";
+import { useMusicPath } from "@/hooks/useMusicPath";
 import type { ScanFormValues, ScanResult } from "@/types/scan";
 import { ScanFormSchema } from "@/types/scan";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -20,8 +21,6 @@ import { ScanDialogEmpty } from "./ScanDialogEmpty";
 import { ScanDialogError } from "./ScanDialogError";
 import { ScanDialogSkeleton } from "./ScanDialogSkeleton";
 import { ScanForm } from "./ScanForm";
-
-const SCAN_SOURCE = "~/Music/mp3";
 
 export const ScanDialog: FC = () => {
   return (
@@ -36,21 +35,26 @@ export const ScanDialog: FC = () => {
 };
 
 const ScanDialogContent: FC = () => {
+  const musicPath = useMusicPath();
+
   const { data: existingAlbums } = useSuspenseQuery(
     existingAlbumsIncludingIgnoredQueryOptions(),
   );
   const { data: scanResults } = useSuspenseQuery(
-    scanQueryOptions(existingAlbums),
+    scanQueryOptions(musicPath, existingAlbums),
   );
 
   if (scanResults.length === 0) {
-    return <ScanDialogEmpty source={SCAN_SOURCE} />;
+    return <ScanDialogEmpty source={musicPath} />;
   }
 
-  return <ScanDialogResults scanResults={scanResults} />;
+  return <ScanDialogResults scanResults={scanResults} musicPath={musicPath} />;
 };
 
-const ScanDialogResults: FC<ScanDialogResultsProps> = ({ scanResults }) => {
+const ScanDialogResults: FC<ScanDialogResultsProps> = ({
+  scanResults,
+  musicPath,
+}) => {
   const form = useForm<ScanFormValues>({
     resolver: zodResolver(ScanFormSchema),
     defaultValues: {
@@ -87,14 +91,14 @@ const ScanDialogResults: FC<ScanDialogResultsProps> = ({ scanResults }) => {
         <div className="flex flex-wrap gap-2">
           <span className="flex items-center gap-2 border border-l-4 border-border border-l-chart-1 bg-card px-3 py-2 font-mono text-xs text-muted-foreground">
             <FolderIcon className="size-3.5 shrink-0" aria-hidden="true" />
-            <span className="max-w-48 truncate">{SCAN_SOURCE}</span>
+            <span className="max-w-48 truncate">{musicPath}</span>
             <span>+{scanResults.length}</span>
           </span>
         </div>
       </DialogHeader>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-6">
-        <ScanForm scanResults={scanResults} form={form} source={SCAN_SOURCE} />
+        <ScanForm scanResults={scanResults} form={form} source={musicPath} />
       </div>
       <DialogFooter className="mx-0 mt-4 mb-0 rounded-none border-t-2 bg-transparent px-6 pt-4 pb-6">
         <Button
@@ -114,4 +118,4 @@ const ScanDialogResults: FC<ScanDialogResultsProps> = ({ scanResults }) => {
   );
 };
 
-type ScanDialogResultsProps = { scanResults: ScanResult[] };
+type ScanDialogResultsProps = { scanResults: ScanResult[]; musicPath: string };

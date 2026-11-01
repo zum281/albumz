@@ -1,5 +1,5 @@
 use lofty::{self, config::ParseOptions, file::AudioFile, probe::Probe, tag::Accessor, tag::Tag};
-use std::{collections::HashMap, env, fs, path};
+use std::{collections::HashMap, fs, path};
 
 use crate::utils;
 
@@ -199,10 +199,8 @@ fn scan_album_metadata(
 pub fn scan_library(
     app: tauri::AppHandle,
     existing: Vec<AlbumExisting>,
+    music_path: path::PathBuf,
 ) -> Result<Vec<ScanResult>, String> {
-    let home = env::var("HOME").expect("HOME environment variable must be set");
-    let music_path = path::Path::new(&home).join("Music").join("mp3");
-
     let mut result = vec![];
 
     let existing_map: HashMap<(String, String), AlbumExisting> = existing
