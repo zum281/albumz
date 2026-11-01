@@ -78,7 +78,7 @@ const MESSAGES = [
   "Starting app",
   "Initializing settings",
   "Petting my cat",
-  "One sec I'm making tea'",
+  "One sec I'm making tea",
   "Just one more second I swear",
 ] as const;
 
