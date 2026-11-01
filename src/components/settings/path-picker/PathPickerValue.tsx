@@ -1,26 +1,23 @@
-import { getSettingByNameQueryOptions } from "@/db/settings";
-import { normalizeHome } from "@/utils/path";
-import { queryOptions, useSuspenseQueries } from "@tanstack/react-query";
-import { homeDir } from "@tauri-apps/api/path";
+import { Button } from "@/components/ui/button/button";
+import { useMusicPath } from "@/hooks/useMusicPath";
+import { useUpdateMusicPath } from "@/hooks/useUpdateMusicPath";
 import type { FC } from "react";
 
-const homeDirQueryOptions = queryOptions({
-  queryKey: ["home-dir"],
-  queryFn: homeDir,
-  staleTime: Infinity,
-});
 export const PathPickerValue: FC = () => {
-  const [{ data: musicPaths }, { data: home }] = useSuspenseQueries({
-    queries: [getSettingByNameQueryOptions("music_paths"), homeDirQueryOptions],
-  });
+  const musicPath = useMusicPath(true);
+  const updateMutation = useUpdateMusicPath();
 
-  // TODO: validate with zod and update types
-  const musicPath = normalizeHome(
-    (JSON.parse(musicPaths.value) as string[])[0],
-    home,
-  );
+  const handleChangeMusicPath = () => {
+    updateMutation.mutate();
+  };
 
   return (
-    <span className="font-mono text-sm text-muted-foreground">{musicPath}</span>
+    <Button
+      onClick={handleChangeMusicPath}
+      variant="ghost"
+      className="font-mono text-sm text-muted-foreground"
+    >
+      {musicPath}
+    </Button>
   );
 };

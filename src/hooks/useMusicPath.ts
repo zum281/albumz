@@ -1,19 +1,20 @@
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { audioDir } from "@tauri-apps/api/path";
-import { open } from "@tauri-apps/plugin-dialog";
+import { getSettingByNameQueryOptions } from "@/db/settings";
+import { normalizeHome } from "@/utils/path";
+import { queryOptions, useSuspenseQueries } from "@tanstack/react-query";
+import { homeDir } from "@tauri-apps/api/path";
 
-const musicQueryOptions = queryOptions({
-  queryKey: ["music-path"],
-  queryFn: () => open({ directory: true }),
+const homeDirQueryOptions = queryOptions({
+  queryKey: ["home-dir"],
+  queryFn: homeDir,
+  staleTime: Infinity,
 });
+export const useMusicPath = (formatted?: boolean): string => {
+  const [{ data: musicPaths }, { data: home }] = useSuspenseQueries({
+    queries: [getSettingByNameQueryOptions("music_paths"), homeDirQueryOptions],
+  });
 
-const audioDirQueryOptions = queryOptions({
-  queryKey: ["audio-dir"],
-  queryFn: () => audioDir(),
-});
-export const useMusicPath = (): string => {
-  const { data: musicPath } = useSuspenseQuery(musicQueryOptions);
-  const { data: audioDir } = useSuspenseQuery(audioDirQueryOptions);
+  // TODO: validate with zod and update types
+  const musicPath = (JSON.parse(musicPaths.value) as string[])[0];
 
-  return musicPath ?? audioDir;
+  return formatted ? normalizeHome(musicPath, home) : musicPath;
 };

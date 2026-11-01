@@ -10,3 +10,5 @@
 - player: wavebar instead of plain progress
 - player: sleep
 - put the list of hotkeys somewhere?
+
+- check if an album has been moved and update path in db (tbd on scan or on start?)

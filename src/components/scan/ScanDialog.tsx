@@ -45,16 +45,14 @@ const ScanDialogContent: FC = () => {
   );
 
   if (scanResults.length === 0) {
-    return <ScanDialogEmpty source={musicPath} />;
+    return <ScanDialogEmpty />;
   }
 
-  return <ScanDialogResults scanResults={scanResults} musicPath={musicPath} />;
+  return <ScanDialogResults scanResults={scanResults} />;
 };
 
-const ScanDialogResults: FC<ScanDialogResultsProps> = ({
-  scanResults,
-  musicPath,
-}) => {
+const ScanDialogResults: FC<ScanDialogResultsProps> = ({ scanResults }) => {
+  const musicPath = useMusicPath(true);
   const form = useForm<ScanFormValues>({
     resolver: zodResolver(ScanFormSchema),
     defaultValues: {
@@ -118,4 +116,4 @@ const ScanDialogResults: FC<ScanDialogResultsProps> = ({
   );
 };
 
-type ScanDialogResultsProps = { scanResults: ScanResult[]; musicPath: string };
+type ScanDialogResultsProps = { scanResults: ScanResult[] };

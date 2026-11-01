@@ -35,3 +35,14 @@ export const initializeDBSettings = async (
 
   return db.execute(query, ["music_paths", JSON.stringify([defaultMusicPath])]);
 };
+
+// TODO: validate path with zod
+export const updateMusicPath = async (path: string): Promise<QueryResult> => {
+  const db = await getDb();
+  const query = sql`
+        UPDATE settings
+        SET value = $1
+        WHERE name = 'music_paths'
+      `;
+  return db.execute(query, [JSON.stringify([path])]);
+};
