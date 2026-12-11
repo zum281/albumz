@@ -14,6 +14,3 @@
 - check if an album has been moved and update path in db (tbd on scan or on start?)
 
 - tests?
-
-- release 1:
-  - tag `v0.1.0`, GitHub release with the `.dmg` attached
