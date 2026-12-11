@@ -20,6 +20,27 @@ Build:
 pnpm tauri build
 ```
 
+## Music library
+
+The app expects the scanned directory to have this layout (it's the default output of [MusicBrainz Picard](https://picard.musicbrainz.org/)):
+
+```
+Music/
+  Artist/
+    Album/
+      01 Track.mp3
+      02 Track.mp3
+      03 Track.mp3
+```
+
+- Supported formats: `mp3`, `wav`, `aac`, `m4a`.
+- Albums with fewer than 3 tracks are skipped.
+- `Various Artists` directory is skipped.
+
+## Platform support
+
+macOS only for now.
+
 ## macOS
 
 The app is not notarized by Apple.

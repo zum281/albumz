@@ -18,10 +18,6 @@
 - tests?
 
 - release 1:
-  - README: expected folder layout (`Artist/Album/tracks`), supported formats (`mp3`, `wav`, `aac`, `m4a`),
-    minimum 3 tracks per album (`TRACK_COUNT_THRESHOLD`, `scan.rs:7`), macOS only for now
-  - check whether a LICENSE file exists, add one if not
-  - final `pnpm tauri build` test as a fresh user (clear app data, pick folder outside `~/Music/mp3`, scan, play)
   - tag `v0.1.0`, GitHub release with the `.dmg` attached
 
 - bundle:
