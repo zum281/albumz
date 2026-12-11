@@ -16,6 +16,7 @@ pub fn run() {
         )
         .manage(awake::AwakeState::default())
         .invoke_handler(tauri::generate_handler![
+            utils::allow_music_path,
             awake::set_keep_awake,
             scan::scan_library,
             utils::clear_covers,

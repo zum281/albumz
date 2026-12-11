@@ -1,5 +1,7 @@
 ## Todo
 
+- validate music path with zod (`useMusicPath.ts`, `db/settings.ts`)
+
 ## Backlog
 
 - cover/metadata rescan: new command that rescans existing albums to look for updated covers/metadata;
@@ -13,11 +15,16 @@
 
 - bug: console warning about react/base-ui
 
+- check if an album has been moved and update path in db (tbd on scan or on start?)
+
 - tests?
 
 - release 1:
-  - asset protocol scope hardcoded to `$HOME/Music/mp3` (`tauri.conf.json`, `capabilities/default.json`);
-    audio/covers outside it likely fail in release build. Also update stale doc comment in `scan.rs`.
-  - check if an album has been moved and update path in db (tbd on scan or on start?)
-  - validate music path with zod (`useMusicPath.ts`, `db/settings.ts`)
   - macOS signing/notarization
+
+- bundle:
+  [plugin builtin:vite-reporter]
+  (!) Some chunks are larger than 500 kB after minification. Consider:
+  - Using dynamic import() to code-split the application
+  - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+  - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

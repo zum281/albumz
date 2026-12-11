@@ -188,7 +188,7 @@ fn scan_album_metadata(
     return Ok(Some(entry));
 }
 
-/// Walks `~/Music/mp3` (assumed `root/Artist/Album/*.audio_files` layout) and returns
+/// Walks `music_path` (assumed `root/Artist/Album/*.audio_files` layout) and returns
 /// one [`ScanResult`] per qualifying album.
 ///
 /// # Errors

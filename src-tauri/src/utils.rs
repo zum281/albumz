@@ -74,3 +74,15 @@ pub fn get_tag(track: &Option<&DirEntry>) -> Result<Option<Tag>, String> {
 
     Ok(tag.cloned())
 }
+
+/// Grants the asset protocol read access to the user's music folder, recursively.
+///
+/// # Errors
+///
+/// Returns `Err` if the path can't be added to the asset protocol scope.
+#[tauri::command]
+pub fn allow_music_path(app: tauri::AppHandle, path: path::PathBuf) -> Result<(), String> {
+    app.asset_protocol_scope()
+        .allow_directory(path, true)
+        .map_err(|e| e.to_string())
+}

@@ -20,10 +20,7 @@
         "style-src": "'self' 'unsafe-inline'",
         "font-src": "'self'"
       },
-      "assetProtocol": {
-        "enable": true,
-        "scope": ["$APPDATA/covers/**/*", "$HOME/Music/mp3/**/*"]
-      }
+      "assetProtocol": { "enable": true, "scope": ["$APPDATA/covers/**/*"] }
     }
   },
   "bundle": {
