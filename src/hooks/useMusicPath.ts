@@ -1,4 +1,5 @@
 import { getSettingByNameQueryOptions } from "@/db/settings";
+import { MUSIC_PATHS_VALUE_SCHEMA } from "@/types/settings";
 import { normalizeHome } from "@/utils/path";
 import { queryOptions, useSuspenseQueries } from "@tanstack/react-query";
 import { homeDir } from "@tauri-apps/api/path";
@@ -13,8 +14,8 @@ export const useMusicPath = (formatted?: boolean): string => {
     queries: [getSettingByNameQueryOptions("music_paths"), homeDirQueryOptions],
   });
 
-  // TODO: validate with zod and update types
-  const musicPath = (JSON.parse(musicPaths.value) as string[])[0];
+  if (!musicPaths) throw new Error("Music folder setting not found");
+  const [musicPath] = MUSIC_PATHS_VALUE_SCHEMA.parse(musicPaths.value);
 
   return formatted ? normalizeHome(musicPath, home) : musicPath;
 };

@@ -1,5 +1,5 @@
 import type { Setting } from "@/types/settings";
-import { SETTINGS_SCHEMA } from "@/types/settings";
+import { MUSIC_PATH_SCHEMA, SETTINGS_SCHEMA } from "@/types/settings";
 import { queryOptions } from "@tanstack/react-query";
 import type { QueryResult } from "@tauri-apps/plugin-sql";
 import { getDb } from "./db";
@@ -12,7 +12,9 @@ export const getSettingByNameQueryOptions = (name: string) => {
   });
 };
 
-export const getSettingByName = async (name: string): Promise<Setting> => {
+export const getSettingByName = async (
+  name: string,
+): Promise<Setting | null> => {
   const db = await getDb();
   const query = sql`
       SELECT *
@@ -27,6 +29,7 @@ export const getSettingByName = async (name: string): Promise<Setting> => {
 export const initializeDBSettings = async (
   defaultMusicPath: string,
 ): Promise<QueryResult> => {
+  MUSIC_PATH_SCHEMA.parse(defaultMusicPath);
   const db = await getDb();
   const query = sql`
         INSERT OR IGNORE INTO settings (name, value)
@@ -36,8 +39,8 @@ export const initializeDBSettings = async (
   return db.execute(query, ["music_paths", JSON.stringify([defaultMusicPath])]);
 };
 
-// TODO: validate path with zod
 export const updateMusicPath = async (path: string): Promise<QueryResult> => {
+  MUSIC_PATH_SCHEMA.parse(path);
   const db = await getDb();
   const query = sql`
         UPDATE settings

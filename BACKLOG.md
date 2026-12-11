@@ -1,7 +1,5 @@
 ## Todo
 
-- validate music path with zod (`useMusicPath.ts`, `db/settings.ts`)
-
 ## Backlog
 
 - cover/metadata rescan: new command that rescans existing albums to look for updated covers/metadata;
