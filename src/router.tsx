@@ -1,13 +1,11 @@
 import { ErrorLargeWithRetry } from "@/components/errors/ErrorLargeWithRetry";
 import { Home } from "@/routes/Home";
-import { Player } from "@/routes/Player";
 import { RootRoute } from "@/routes/root";
-import { Settings } from "@/routes/Settings";
-import { Statz } from "@/routes/Statz";
 import {
   createRootRoute,
   createRoute,
   createRouter,
+  lazyRouteComponent,
 } from "@tanstack/react-router";
 
 export const rootRoute = createRootRoute({
@@ -25,21 +23,21 @@ const home = createRoute({
 const statz = createRoute({
   getParentRoute: () => rootRoute,
   path: "/statz",
-  component: Statz,
+  component: lazyRouteComponent(() => import("@/routes/Statz"), "Statz"),
   errorComponent: ErrorLargeWithRetry,
 });
 
 const settings = createRoute({
   getParentRoute: () => rootRoute,
   path: "/settings",
-  component: Settings,
+  component: lazyRouteComponent(() => import("@/routes/Settings"), "Settings"),
   errorComponent: ErrorLargeWithRetry,
 });
 
 const player = createRoute({
   getParentRoute: () => rootRoute,
   path: "/player",
-  component: Player,
+  component: lazyRouteComponent(() => import("@/routes/Player"), "Player"),
   errorComponent: ErrorLargeWithRetry,
 });
 

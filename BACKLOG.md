@@ -19,10 +19,3 @@
 
 - release 1:
   - tag `v0.1.0`, GitHub release with the `.dmg` attached
-
-- bundle:
-  [plugin builtin:vite-reporter]
-  (!) Some chunks are larger than 500 kB after minification. Consider:
-  - Using dynamic import() to code-split the application
-  - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
-  - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
