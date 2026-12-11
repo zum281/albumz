@@ -11,8 +11,6 @@
 - player: sleep
 - put the list of hotkeys somewhere?
 
-- bug: console warning about react/base-ui
-
 - check if an album has been moved and update path in db (tbd on scan or on start?)
 
 - tests?
