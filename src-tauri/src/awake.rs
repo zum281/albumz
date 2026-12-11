@@ -26,7 +26,7 @@ pub fn set_keep_awake(state: tauri::State<AwakeState>, enabled: bool) -> Result<
         .idle(true)
         .reason("Fullscreen visualizer")
         .app_name("albumz")
-        .app_reverse_domain("com.zusk.albumz")
+        .app_reverse_domain("zusk.albumz")
         .create()
         .map_err(|e| e.to_string())?;
     *guard = Some(awake);

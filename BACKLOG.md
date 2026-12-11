@@ -17,8 +17,6 @@
 
 - tests?
 
-- change package name
-
 - bundle:
   [plugin builtin:vite-reporter]
   (!) Some chunks are larger than 500 kB after minification. Consider:
