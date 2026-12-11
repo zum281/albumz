@@ -19,3 +19,7 @@ Build:
 ```sh
 pnpm tauri build
 ```
+
+## macOS
+
+The app is not notarized by Apple.

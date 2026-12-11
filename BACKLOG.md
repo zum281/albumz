@@ -17,8 +17,7 @@
 
 - tests?
 
-- release 1:
-  - macOS signing/notarization
+- change package name
 
 - bundle:
   [plugin builtin:vite-reporter]
