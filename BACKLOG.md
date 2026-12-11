@@ -11,4 +11,13 @@
 - player: sleep
 - put the list of hotkeys somewhere?
 
-- check if an album has been moved and update path in db (tbd on scan or on start?)
+- bug: console warning about react/base-ui
+
+- tests?
+
+- release 1:
+  - asset protocol scope hardcoded to `$HOME/Music/mp3` (`tauri.conf.json`, `capabilities/default.json`);
+    audio/covers outside it likely fail in release build. Also update stale doc comment in `scan.rs`.
+  - check if an album has been moved and update path in db (tbd on scan or on start?)
+  - validate music path with zod (`useMusicPath.ts`, `db/settings.ts`)
+  - macOS signing/notarization
