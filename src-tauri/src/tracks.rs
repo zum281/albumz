@@ -6,7 +6,7 @@ use lofty::{
     tag::Accessor,
 };
 
-use crate::scan::ALLOWED_EXTENSIONS;
+use crate::scan::is_allowed_extension;
 
 /// Lists the playable tracks directly inside `album_path`, ordered by tag track number
 /// (missing numbers last), then by path. `artist` is applied to every track.
@@ -25,7 +25,7 @@ pub fn list_tracks(album_path: String, artist: String) -> Result<Vec<Track>, Str
             e.path()
                 .extension()
                 .and_then(|ext| ext.to_str())
-                .map(|ext| ALLOWED_EXTENSIONS.contains(&ext))
+                .map(is_allowed_extension)
                 .unwrap_or(false)
         })
         .collect();

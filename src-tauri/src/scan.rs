@@ -6,7 +6,14 @@ use crate::utils;
 const IGNORED_ARTISTS: &[&str] = &["Various Artists"];
 const TRACK_COUNT_THRESHOLD: usize = 3;
 
-pub const ALLOWED_EXTENSIONS: &[&str] = &["mp3", "wav", "aac", "m4a"];
+const ALLOWED_EXTENSIONS: &[&str] = &["mp3", "wav", "aac", "m4a"];
+
+/// Whether `ext` (without the dot) is a supported audio extension, ignoring ASCII case so
+/// files like `Song.MP3` match.
+pub fn is_allowed_extension(ext: &str) -> bool {
+    ALLOWED_EXTENSIONS.iter().any(|a| a.eq_ignore_ascii_case(ext))
+}
+
 /// Lists artist directories under `music_path`, skipping non-dirs and `IGNORED_ARTISTS`.
 ///
 /// # Errors
@@ -148,7 +155,7 @@ fn scan_album_metadata(
             e.path()
                 .extension()
                 .and_then(|ext| ext.to_str())
-                .map(|ext| ALLOWED_EXTENSIONS.contains(&ext))
+                .map(is_allowed_extension)
                 .unwrap_or(false)
         })
         .collect();
