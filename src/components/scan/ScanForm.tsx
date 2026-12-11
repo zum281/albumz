@@ -1,16 +1,17 @@
 import { Checkbox } from "@/components/ui/checkbox";
 import { albumsQueryOptions, upsertAlbum } from "@/db/albums";
+import { useCoverSrc } from "@/hooks/useCoverSrc";
 import type { AlbumInsert } from "@/types/album";
 import type { ScanFormValues, ScanResult } from "@/types/scan";
 import { secondsToMinutes } from "@/utils/time";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { convertFileSrc } from "@tauri-apps/api/core";
 import type { FC } from "react";
 import { useState } from "react";
 import type { UseFormReturn } from "react-hook-form";
 import { Controller, useFieldArray } from "react-hook-form";
 export const ScanForm: FC<ScanFormProps> = ({ scanResults, form, source }) => {
   const queryClient = useQueryClient();
+  const coverSrc = useCoverSrc();
   const { queryKey } = albumsQueryOptions();
 
   const [failed, setFailed] = useState<
@@ -90,7 +91,7 @@ export const ScanForm: FC<ScanFormProps> = ({ scanResults, form, source }) => {
                 />
                 {field.cover_path ? (
                   <img
-                    src={convertFileSrc(field.cover_path)}
+                    src={coverSrc(field.cover_path)}
                     alt={`${field.album} cover`}
                     width="44"
                     height="44"

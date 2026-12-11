@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button/button";
 import { randomUnlistenedAlbumQueryOptions } from "@/db/albums";
+import { useCoverSrc } from "@/hooks/useCoverSrc";
 import { usePlayer } from "@/hooks/usePlayer";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { convertFileSrc } from "@tauri-apps/api/core";
 import { Play, RefreshCw } from "lucide-react";
 import type { FC } from "react";
 import { ViewTransition } from "react";
@@ -10,6 +10,7 @@ import { ViewTransition } from "react";
 export const RandomAlbumPick: FC = () => {
   const queryClient = useQueryClient();
   const { playAlbum } = usePlayer();
+  const coverSrc = useCoverSrc();
 
   const { data: randomAlbum } = useSuspenseQuery(
     randomUnlistenedAlbumQueryOptions(),
@@ -44,7 +45,7 @@ export const RandomAlbumPick: FC = () => {
           <div className="size-20 flex-none border border-border bg-muted">
             {randomAlbum.cover_path && (
               <img
-                src={convertFileSrc(randomAlbum.cover_path)}
+                src={coverSrc(randomAlbum.cover_path)}
                 alt={`${randomAlbum.album} cover`}
                 className="size-full object-cover"
               />

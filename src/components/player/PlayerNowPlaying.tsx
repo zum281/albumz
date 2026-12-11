@@ -1,6 +1,6 @@
+import { useCoverSrc } from "@/hooks/useCoverSrc";
 import type { Album } from "@/types/album";
 import type { Track } from "@/types/track";
-import { convertFileSrc } from "@tauri-apps/api/core";
 import type { FC } from "react";
 import { ViewTransition } from "react";
 
@@ -10,13 +10,15 @@ export const PlayerNowPlaying: FC<PlayerNowPlayingProps> = ({
   position,
   total,
 }) => {
+  const coverSrc = useCoverSrc();
+
   return (
     <section className="flex items-center gap-4 sm:gap-5">
       <ViewTransition name="album-cover" share="auto" default="none">
         <div className="size-20 flex-none border border-border bg-muted sm:size-24">
           {album.cover_path && (
             <img
-              src={convertFileSrc(album.cover_path)}
+              src={coverSrc(album.cover_path)}
               alt={`${album.album} cover`}
               className="size-full object-cover"
             />

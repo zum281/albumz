@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button/button";
+import { useCoverSrc } from "@/hooks/useCoverSrc";
 import { usePlayer } from "@/hooks/usePlayer";
 import type { Album } from "@/types/album";
-import { convertFileSrc } from "@tauri-apps/api/core";
 import { cn } from "cn";
 import { Play } from "lucide-react";
 import type { FC } from "react";
@@ -17,6 +17,7 @@ const COVER_FALLBACK_COLORS = [
 
 export const ShelfCard: FC<ShelfCardProps> = ({ album }) => {
   const { playAlbum } = usePlayer();
+  const coverSrc = useCoverSrc();
   const fallbackColor =
     COVER_FALLBACK_COLORS[album.id % COVER_FALLBACK_COLORS.length];
 
@@ -35,7 +36,7 @@ export const ShelfCard: FC<ShelfCardProps> = ({ album }) => {
         >
           {album.cover_path && (
             <img
-              src={convertFileSrc(album.cover_path)}
+              src={coverSrc(album.cover_path)}
               alt={`${album.album} cover`}
               className="size-full object-cover"
             />

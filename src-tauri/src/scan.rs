@@ -75,7 +75,11 @@ fn upload_cover(tag: &Option<Tag>, cover_path: &str) -> Result<Option<String>, S
 
     fs::write(&cover_path_ext, picture.data()).map_err(|e| e.to_string())?;
 
-    Ok(Some(cover_path_ext))
+    let file_name = path::Path::new(&cover_path_ext)
+        .file_name()
+        .map(|n| n.to_string_lossy().to_string());
+
+    Ok(file_name)
 }
 
 /// Reads year from a tag. Returns `0` if
